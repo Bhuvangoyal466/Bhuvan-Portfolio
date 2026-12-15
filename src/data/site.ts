@@ -3,10 +3,10 @@ export const productionOrigin = 'https://know-bhuvan.vercel.app/';
 export const homeTitle = 'Bhuvan Goyal | Software Engineer & Personal Portfolio';
 export const homeDescription = 'Explore my professional journey, technical expertise, engineering mindset and passion for full-stack development and artificial intelligence.';
 export const socialImage = {
-  path: '/images/social-homepage-v3.png',
+  path: '/images/social-homepage-v3.jpg',
   width: 1200,
   height: 630,
-  type: 'image/png',
+  type: 'image/jpeg',
   alt: 'Screenshot of Bhuvan Goyal’s portfolio homepage showing the navigation, professional tagline, headline and portrait.',
 } as const;
 type Env = Record<string,string|undefined>;
