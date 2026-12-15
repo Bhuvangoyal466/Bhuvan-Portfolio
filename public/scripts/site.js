@@ -1,5 +1,11 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  // Reveal third-party marks only after successful loading; local editorial art remains visible on failure.
+  document.querySelectorAll('[data-logo-image]').forEach(img=>{
+    const frame=img.closest('[data-employer-logo]');
+    const sync=()=>{if(frame)frame.hidden=!(img.complete&&img.naturalWidth>0)};
+    img.addEventListener('load',sync);img.addEventListener('error',sync);sync();
+  });
   const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(pointer:fine)');
   const themeButton=$('[data-theme-toggle]');
   function syncTheme(){themeButton?.setAttribute('aria-label',root.dataset.theme==='light'?'Switch to dark theme':'Switch to light theme');}
@@ -33,7 +39,7 @@
     function update(){const matches=cards.filter(c=>(category==='All'||c.dataset.categoryValue===category)&&(status.value==='All'||c.dataset.statusValue===status.value));const shown=expanded?matches:matches.slice(0,9);cards.forEach(c=>c.hidden=!shown.includes(c));count.textContent=`Showing ${shown.length} of ${matches.length} ${matches.length===1?'technology':'technologies'}`;emptyState.hidden=matches.length>0;if(more){more.hidden=matches.length<=9;more.textContent=expanded?'Show fewer technologies':`Show all ${matches.length} technologies`;more.setAttribute('aria-expanded',String(expanded))}buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)))}
     buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;expanded=false;update()}));status?.addEventListener('change',()=>{expanded=false;update()});more?.addEventListener('click',()=>{expanded=!expanded;update();if(!expanded)container.scrollIntoView({block:'start'})});$$('[data-tool-jump]').forEach(a=>a.addEventListener('click',()=>{category=a.dataset.toolJump;status.value='All';expanded=false;update()}));update()
   });
-  $('[data-responsibilities]').forEach(details=>{
+  document.querySelectorAll('[data-responsibilities]').forEach(details=>{
     const summary=$('summary',details), list=$('ul',details);
     let activated=false;
     summary?.addEventListener('click',()=>{activated=true});

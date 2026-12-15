@@ -1,7 +1,8 @@
 ---
 import {getCollection} from 'astro:content';
 import Icon from './Icon.astro';
+import EmployerVisual from './EmployerVisual.astro';
 const {expanded=false}=Astro.props;
 const entries=(await getCollection('experience', ({data})=>data.publish)).sort((a,b)=>a.data.order-b.data.order);
 ---
-<div class="timeline">{entries.map(({id,data:e},i)=><article class="timeline-item" id={`role-${id}`}><div class="timeline-date"><span class="eyebrow">{e.dates}</span><span class="link-label"><Icon name="pin" size={14}/>{e.location}</span></div><div class="timeline-body"><div class="timeline-company"><h3>{e.organization}</h3><span class="index-label">0{i+1}</span></div><p class="role">{e.role}</p><p>{e.summary}</p><details data-responsibilities open={expanded&&i===0}><summary><span class="link-label"><Icon name="briefcase" size={15}/>Explore responsibilities</span> <Icon name="chevron" size={18}/></summary><ul class="responsibility-list">{e.details.map(d=><li>{d}</li>)}</ul></details></div></article>)}</div>
+<div class="timeline">{entries.map(({id,data:e},i)=><article class="timeline-item" id={`role-${id}`}><div class="timeline-date"><span class="eyebrow">{e.dates}</span><span class="link-label"><Icon name="pin" size={14}/>{e.location}</span>{(id==='servicenow'||id==='freelance')&&<EmployerVisual id={id} organization={e.organization}/>}</div><div class="timeline-body"><div class="timeline-company"><h3>{e.organization}</h3><span class="index-label">0{i+1}</span></div><p class="role">{e.role}</p><p>{e.summary}</p><details data-responsibilities open={expanded&&i===0}><summary><span class="link-label"><Icon name="briefcase" size={15}/>Explore responsibilities</span> <Icon name="chevron" size={18}/></summary><ul class="responsibility-list">{e.details.map(d=><li>{d}</li>)}</ul></details></div></article>)}</div>

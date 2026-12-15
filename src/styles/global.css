@@ -57,3 +57,19 @@ body{background:var(--bg)}h1,h2,h3{letter-spacing:-.055em}h1 em,h2 em{color:var(
 @media(max-width:1100px){.desktop-nav{display:none}.js .menu-toggle{display:inline-flex!important}.mobile-nav{pointer-events:auto;display:grid;gap:2px;margin:7px var(--gutter) 0;padding:9px 16px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:0 10px 25px #203e2920}.js .mobile-nav:not(.is-open){display:none}.mobile-nav a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:9px 8px;border-radius:9px}.mobile-nav a:hover{background:var(--lime);color:#203e29}}
 @media(max-width:520px){.compact-toolbox .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compact-toolbox .compact-tool{flex-direction:column;align-items:flex-start;gap:9px;min-height:118px;padding:11px}.tool-symbol{width:38px;height:38px}.compact-toolbox .compact-tool h3{font-size:.87rem}.tool-level{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){.compact-tool:hover{transform:none}.timeline-body summary>.fa-icon,.compact-tool{transition:none}}
+
+/* Editorial visual assets: actual SVG illustrations, with a resilient brand-logo slot. */
+.employer-visual{position:relative;width:min(100%,230px);margin-top:14px;align-self:flex-start}
+.employer-art{display:block;width:100%;height:auto;border-radius:15px;transition:transform .35s var(--ease);border:1px solid #f2e8cf38}
+.employer-visual:hover .employer-art{transform:translateY(-3px)}
+.employer-logo{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:9px;min-height:38px;display:flex;align-items:center;justify-content:center;padding:9px 13px;box-shadow:0 4px 14px #203e292c}
+.employer-logo img{width:min(100%,145px);height:auto;object-fit:contain}
+.developer-art{display:block;width:100%;height:auto;border-radius:14px;margin-top:20px;position:relative;z-index:1}
+.github-panel:after{display:none}
+.contact .connections-art{position:absolute;width:min(38%,440px);height:auto;right:0;top:50%;transform:translateY(-50%);opacity:.58;pointer-events:none;z-index:0}
+.contact::after{display:none}
+.contact .actions{max-width:72%}
+.contact h2,.contact>p{max-width:70%}
+@media(max-width:800px){.contact .actions,.contact h2,.contact>p{max-width:100%}.contact .connections-art{position:relative;float:none;width:min(100%,240px);top:auto;right:auto;transform:none;margin:0 0 14px auto;opacity:.8}.employer-visual{width:140px;margin-top:7px}}
+@media(max-width:520px){.employer-visual{width:148px}.employer-logo{left:5px;right:5px;bottom:5px;min-height:26px;padding:5px 7px}.developer-art{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.employer-art{transition:none}.employer-visual:hover .employer-art{transform:none}}
