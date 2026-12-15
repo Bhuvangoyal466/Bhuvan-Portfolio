@@ -1,6 +1,0 @@
-
-> bhuvan-portfolio@0.1.0 check
-> astro check
-
-sh: 1: astro: not found
-astro check exit=127
