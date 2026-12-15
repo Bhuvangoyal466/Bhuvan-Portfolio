@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Heading from '../components/Heading.astro';
+import Timeline from '../components/Timeline.astro';
+import CapabilityGrid from '../components/CapabilityGrid.astro';
+import Recognition from '../components/Recognition.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import Architecture from '../components/Architecture.astro';
+import Toolbox from '../components/Toolbox.astro';
+import Mindset from '../components/Mindset.astro';
+import {profile} from '../data/profile';
+import Education from '../components/Education.astro';
+import {learning} from '../data/expertise';
+---
+<BaseLayout title="Bhuvan Goyal | Software Engineering & AI" description="Explore Bhuvan Goyal’s professional journey, full-stack engineering capabilities, AI interests and continuous learning.">
+ <Hero/>
+ <div class="shell highlights" data-reveal><div><Icon name="server" size={24}/><p class="eyebrow">Industry experience</p><strong>ServiceNow</strong><span>Software engineering internship</span></div><div><Icon name="spark" size={24}/><p class="eyebrow">Recognition</p><strong>Reliance Scholar</strong><span>Undergraduate Scholar ’24</span></div><div><Icon name="code" size={24}/><p class="eyebrow">Problem solving</p><strong>1,000+</strong><span>LeetCode problems solved</span></div></div>
+ <section id="about" class="section shell split-section" data-reveal><div><Heading eyebrow="01 / About" title="Beyond the" emphasis="code."/><div class="about-visual"><img src="/images/solan-contours.svg" alt="Abstract illustration of mountain contours" width="640" height="360" loading="lazy"/><span>ROOTED IN SOLAN / BUILT ON CURIOSITY</span></div></div><div class="editorial-copy"><p class="lead">{profile.about}</p><p>Industry experience and teaching have given me opportunities to approach technology from both the builder’s and learner’s perspectives.</p><Education/></div></section>
+ <div class="color-band forest-band"><section id="experience" class="section shell" data-reveal><Heading eyebrow="02 / Experience" title="Professional" emphasis="journey." description="Industry exposure, collaboration and continuous growth."/><Timeline/></section></div>
+ <section id="expertise" class="section shell"><div data-reveal><Heading eyebrow="03 / Expertise" title="Engineering" emphasis="capabilities." description="Connecting thoughtful interfaces with reliable application logic, data and intelligent workflows."/></div><CapabilityGrid/></section>
+ <div class="color-band architecture-band"><section id="systems" class="section shell" data-reveal><Heading eyebrow="03.1 / Systems thinking" title="How the pieces" emphasis="fit together." description="A conceptual full-stack architecture, not an actual project or employer system. Select a layer to explore its responsibilities."/><Architecture/></section></div>
+ <section id="toolbox" class="section shell" data-reveal><Heading eyebrow="03.2 / Technology toolbox" title="Tools behind" emphasis="the thinking." description="Filter by domain and experience level. Explore the practical tools, concepts and topics I’m learning."/><Toolbox/></section>
+ <Mindset/>
+ <div class="color-band recognition-band"><Recognition/></div>
+ <section class="section shell growth" id="learning" data-reveal><Heading eyebrow="05 / Growth" title="Always learning," emphasis="always evolving."/><div class="growth-grid"><div><p class="eyebrow">Currently exploring</p>{learning.map((l,i)=><article class="learning-item"><span class="index-label">0{i+1}</span><div><h3>{l.title}</h3><p>{l.description}</p></div></article>)}</div><div class="beyond" id="mentoring"><div class="beyond-art" aria-hidden="true"><img src="/images/learning.svg" alt="" width="640" height="330" loading="lazy"/></div><p class="eyebrow">Beyond engineering</p><h3>Teaching is another way to learn.</h3><p>{profile.beyond}</p></div></div></section>
+ <div class="color-band forest-band contact-band"><Contact/></div>
+</BaseLayout>

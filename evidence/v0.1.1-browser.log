@@ -1,0 +1,77 @@
+PASS 24 viewport/route combinations: 320–1920px, no horizontal overflow, single h1
+PASS Static internal routes, anchors and preview noindex
+PASS Theme toggle and persisted preference (storage boundary stubbed)
+PASS Adaptive desktop header and scroll progress
+PASS Mobile menu, Escape, focus restore and intended link
+PASS Command palette keyboard search, empty state, Escape and Enter target
+PASS Architecture layer controls and combined toolbox filters
+PASS Timeline keyboard disclosure
+PASS Sharing denied-clipboard manual fallback (canonical and clipboard mocked)
+PASS No-JS mobile navigation and expertise content
+PASS Reduced-motion disables motion without hiding content
+PASS Pointer response, parallax, reveals and offscreen pause
+PASS Profile-only GitHub, approved LinkedIn/email links and decoded portrait
+PASS Email copy success and denied-clipboard fallback (clipboard mocked)
+PASS No uncaught injected-document JavaScript errors
+[
+  {
+    "test": "24 viewport/route combinations: 320\u20131920px, no horizontal overflow, single h1",
+    "result": "PASS"
+  },
+  {
+    "test": "Static internal routes, anchors and preview noindex",
+    "result": "PASS"
+  },
+  {
+    "test": "Theme toggle and persisted preference (storage boundary stubbed)",
+    "result": "PASS"
+  },
+  {
+    "test": "Adaptive desktop header and scroll progress",
+    "result": "PASS"
+  },
+  {
+    "test": "Mobile menu, Escape, focus restore and intended link",
+    "result": "PASS"
+  },
+  {
+    "test": "Command palette keyboard search, empty state, Escape and Enter target",
+    "result": "PASS"
+  },
+  {
+    "test": "Architecture layer controls and combined toolbox filters",
+    "result": "PASS"
+  },
+  {
+    "test": "Timeline keyboard disclosure",
+    "result": "PASS"
+  },
+  {
+    "test": "Sharing denied-clipboard manual fallback (canonical and clipboard mocked)",
+    "result": "PASS"
+  },
+  {
+    "test": "No-JS mobile navigation and expertise content",
+    "result": "PASS"
+  },
+  {
+    "test": "Reduced-motion disables motion without hiding content",
+    "result": "PASS"
+  },
+  {
+    "test": "Pointer response, parallax, reveals and offscreen pause",
+    "result": "PASS"
+  },
+  {
+    "test": "Profile-only GitHub, approved LinkedIn/email links and decoded portrait",
+    "result": "PASS"
+  },
+  {
+    "test": "Email copy success and denied-clipboard fallback (clipboard mocked)",
+    "result": "PASS"
+  },
+  {
+    "test": "No uncaught injected-document JavaScript errors",
+    "result": "PASS"
+  }
+]

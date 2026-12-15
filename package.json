@@ -1,0 +1,35 @@
+{
+  "name": "bhuvan-portfolio",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "release:check": "node --experimental-strip-types --env-file-if-exists=.env scripts/release-check.mjs",
+    "prebuild": "npm run release:check",
+    "preview:diagnostic": "node scripts/offline-preview.cjs"
+  },
+  "dependencies": {
+    "astro": "^6.0.0",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@astrojs/sitemap": "^3.0.0",
+    "@fontsource-variable/space-grotesk": "^5.0.0",
+    "@fontsource-variable/inter": "^5.0.0",
+    "@fontsource-variable/playfair-display": "^5.0.0",
+    "@fontsource-variable/jetbrains-mono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "typescript": "^5.8.0",
+    "@playwright/test": "^1.51.0"
+  }
+}

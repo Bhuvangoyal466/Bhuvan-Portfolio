@@ -1,0 +1,5 @@
+---
+interface Props {eyebrow:string; title:string; emphasis?:string; description?:string}
+const {eyebrow,title,emphasis,description}=Astro.props;
+---
+<div class="section-heading"><p class="eyebrow">{eyebrow}</p><h2>{title}{emphasis && <em> {emphasis}</em>}</h2>{description && <p class="section-description">{description}</p>}</div>

@@ -1,0 +1,5 @@
+---
+import {profile} from '../data/profile';
+import Icon from './Icon.astro';
+---
+<footer class="footer shell"><div><a class="wordmark" href="/#top">Bhuvan <em>Goyal<span>.</span></em></a><p>Software engineering & AI.</p></div><div class="footer-links"><a href="/#experience">Experience</a><a href="/#expertise">Expertise</a><a href={profile.github}>GitHub <Icon name="arrow" size={14}/></a>{profile.linkedin&&<a href={profile.linkedin}>LinkedIn <Icon name="arrow" size={14}/></a>}<a href="#top">Back to top ↑</a></div><p class="copyright">© {new Date().getFullYear()} Bhuvan Goyal</p></footer>

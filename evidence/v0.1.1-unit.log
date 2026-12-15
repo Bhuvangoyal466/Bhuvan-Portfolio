@@ -1,0 +1,50 @@
+
+> bhuvan-portfolio@0.1.1 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: experience records have unique IDs and no unsupported future employment claim
+ok 1 - experience records have unique IDs and no unsupported future employment claim
+  ---
+  duration_ms: 1.409975
+  type: 'test'
+  ...
+# Subtest: achievements have unique IDs and approved draft copy
+ok 2 - achievements have unique IDs and approved draft copy
+  ---
+  duration_ms: 0.546123
+  type: 'test'
+  ...
+# Subtest: only approved page routes exist
+ok 3 - only approved page routes exist
+  ---
+  duration_ms: 2.685987
+  type: 'test'
+  ...
+# Subtest: profile source has configurable optional fields and profile-level GitHub link
+ok 4 - profile source has configurable optional fields and profile-level GitHub link
+  ---
+  duration_ms: 0.431172
+  type: 'test'
+  ...
+# Subtest: approved portrait and exact public contact details are configured
+ok 5 - approved portrait and exact public contact details are configured
+  ---
+  duration_ms: 0.619634
+  type: 'test'
+  ...
+# Subtest: contribution visualization and fetch pipeline removed; profile link retained
+ok 6 - contribution visualization and fetch pipeline removed; profile link retained
+  ---
+  duration_ms: 0.641067
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.925685

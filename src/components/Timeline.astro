@@ -1,0 +1,7 @@
+---
+import {getCollection} from 'astro:content';
+import Icon from './Icon.astro';
+const {expanded=false}=Astro.props;
+const entries=(await getCollection('experience', ({data})=>data.publish)).sort((a,b)=>a.data.order-b.data.order);
+---
+<div class="timeline">{entries.map(({id,data:e},i)=><article class="timeline-item" id={`role-${id}`}><div class="timeline-date"><span class="eyebrow">{e.dates}</span><span>{e.location}</span></div><div class="timeline-body"><div class="timeline-company"><h3>{e.organization}</h3><span class="index-label">0{i+1}</span></div><p class="role">{e.role}</p><p>{e.summary}</p><details open={expanded&&i===0}><summary>Explore responsibilities <Icon name="chevron" size={18}/></summary><ul>{e.details.map(d=><li>{d}</li>)}</ul></details></div></article>)}</div>

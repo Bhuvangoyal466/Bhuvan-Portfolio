@@ -1,0 +1,5 @@
+---
+import {profile} from '../data/profile';
+---
+<div class="education"><p class="eyebrow">Education / {profile.education.dates}</p><h3>{profile.education.institution}</h3><p>{profile.education.degree}</p><p>CGPA: {profile.education.cgpa}</p></div>
+<div class="education"><p class="eyebrow">School education</p><h3>{profile.school.institution}</h3><p>Class 10: {profile.school.class10} · Class 12: {profile.school.class12}</p><p>Physics: {profile.school.physics} · Mathematics: {profile.school.mathematics}</p></div>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "reliance",
+    "order": 1,
+    "title": "Reliance Foundation Undergraduate Scholar ’24",
+    "label": "Scholarship",
+    "description": "Undergraduate scholarship recognition.",
+    "publish": true
+  },
+  {
+    "id": "leetcode",
+    "order": 2,
+    "title": "1,000+ LeetCode problems solved",
+    "label": "Problem solving",
+    "description": "Consistent practice in algorithms and data structures.",
+    "publish": true
+  },
+  {
+    "id": "linkedin",
+    "order": 3,
+    "title": "5,000+ LinkedIn followers and connections combined",
+    "label": "Professional network",
+    "description": "A self-reported professional networking milestone, not a follower count alone.",
+    "publish": true
+  },
+  {
+    "id": "nda",
+    "order": 4,
+    "title": "Qualified NDA written examination",
+    "label": "Competitive examination",
+    "description": "Cleared the written stage of the National Defence Academy examination.",
+    "publish": true
+  },
+  {
+    "id": "hackerrank",
+    "order": 5,
+    "title": "HackerRank problem-solving milestones",
+    "label": "Programming",
+    "description": "5-star Python and C++; 4-star SQL and Problem Solving.",
+    "publish": true
+  }
+]

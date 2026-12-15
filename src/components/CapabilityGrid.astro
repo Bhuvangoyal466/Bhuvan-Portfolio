@@ -1,0 +1,5 @@
+---
+import {capabilities} from '../data/expertise';
+import Icon from './Icon.astro';
+---
+<div class="cap-grid">{capabilities.map((c,i)=><article class={`cap-card cap-${c.id}`} id={c.id} data-reveal><div class="cap-top"><span class="index-label">0{i+1} / CAPABILITY</span><Icon name={c.icon} size={22}/></div><div class="cap-illustration"><img src={`/images/cap-${c.id}.svg`} alt="" width="480" height="200" loading="lazy"/></div><div><h3>{c.title}</h3><p>{c.description}</p><div class="tag-row">{c.tools.map(t=><span>{t}</span>)}</div><a class="text-link cap-explore" href="/#toolbox" data-tool-jump={c.title}>Explore tools <Icon name="arrow" size={16}/></a></div></article>)}</div>

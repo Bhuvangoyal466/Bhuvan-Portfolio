@@ -1,0 +1,17 @@
+{
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/experience",
+      "destination": "/#experience",
+      "permanent": true
+    },
+    {
+      "source": "/expertise",
+      "destination": "/#expertise",
+      "permanent": true
+    }
+  ]
+}

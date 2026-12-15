@@ -1,0 +1,5 @@
+---
+import {layers} from '../data/expertise';
+import Icon from './Icon.astro';
+---
+<div class="architecture" data-architecture><div class="arch-stack">{layers.map((l,i)=><button type="button" class="arch-layer" data-layer={String(i)} aria-pressed={i===0?'true':'false'}><span class="index-label">0{i+1}</span><Icon name={l.icon} size={23}/><span>{l.title}</span><Icon name="arrow" size={16}/></button>)}</div><div class="arch-detail" aria-live="polite">{layers.map((l,i)=><article data-layer-panel={String(i)}><span class="eyebrow">Layer 0{i+1} / Conceptual</span><div class="arch-symbol"><Icon name={l.icon} size={64}/></div><h3>{l.title}</h3><p>{l.summary}</p></article>)}</div></div>

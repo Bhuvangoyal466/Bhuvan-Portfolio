@@ -1,0 +1,45 @@
+[
+  {
+    "id": "servicenow",
+    "order": 1,
+    "organization": "ServiceNow",
+    "role": "Associate Software Engineer Intern",
+    "dates": "May – July 2026",
+    "location": "Hyderabad, India",
+    "summary": "Enterprise engineering, AI-assisted development and developer-facing workflows.",
+    "details": [
+      "Platform · PAXE – Experience Builders, UIB IDC.",
+      "Worked with large language model integration and prompt refinement.",
+      "Collaborated in an enterprise software development environment and contributed to iterative improvements in developer-facing workflows.",
+      "Selected for an upcoming winter internship at ServiceNow."
+    ],
+    "publish": true
+  },
+  {
+    "id": "codingbuds",
+    "order": 2,
+    "organization": "CodingBuds",
+    "role": "Coding Mentor & Web Developer",
+    "dates": "July – December 2026",
+    "location": "Remote",
+    "summary": "Teaching programming fundamentals and contributing to web development.",
+    "details": [
+      "Taught programming and web development through practical examples.",
+      "Focused on clear communication, problem solving and accessible technical explanations."
+    ],
+    "publish": true
+  },
+  {
+    "id": "freelance",
+    "order": 3,
+    "organization": "Freelance",
+    "role": "Web Developer",
+    "dates": "August – December 2025",
+    "location": "Independent work",
+    "summary": "Web development for client requirements, with a focus on usable interfaces.",
+    "details": [
+      "Worked on web development assignments and translated requirements into functional interfaces."
+    ],
+    "publish": true
+  }
+]
