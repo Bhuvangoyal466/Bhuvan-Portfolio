@@ -1,2 +1,0 @@
-npm view astro version --fetch-retries=0 --fetch-timeout=6000
-EAI_AGAIN registry.npmjs.org (observed on 2026-12-15); dependency resolution unavailable.

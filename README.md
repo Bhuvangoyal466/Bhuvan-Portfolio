@@ -1,55 +1,137 @@
-# Bhuvan Goyal — portfolio
+# Bhuvan Goyal — Personal Portfolio
 
-**Development build v0.2.0 — 2026-12-15.** Astro static-first website source, built to the approved design and content plans. No website has been deployed. All preview pages are noindex. Read `CHECKLIST.md` and `evidence/` for exact status and test boundaries.
+**Building at the intersection of software and intelligence.**
 
-## Local setup (Windows PowerShell / VS Code)
+A responsive, single-page personal portfolio for Bhuvan Goyal, focused on software engineering, full-stack development, artificial intelligence and professional growth. It brings together my experience, education, engineering capabilities and learning journey in one interactive website for recruiters, engineers and professional connections.
 
-Install a supported Node.js 22 LTS version (at least 22.12) and npm. Extract this ZIP, open its `bhuvan-portfolio` folder in VS Code, then run:
+Rather than displaying individual projects or repositories, the portfolio emphasizes technical understanding, practical exposure and engineering mindset. Visitors can explore my public work through my GitHub profile.
 
-```powershell
-npm install
+## Website sections
+
+| Section | What it covers |
+| --- | --- |
+| Hero | Personal introduction, professional headline, portrait, animated graphics and quick links |
+| Professional highlights | Selected industry experience, scholarship recognition and problem-solving milestones |
+| About & education | Background, academic journey and interests in software engineering and AI |
+| Professional experience | Interactive timeline covering industry, mentoring and freelance experience |
+| Engineering capabilities | Illustrated capability grid spanning frontend, backend, data, AI, problem solving and development workflows |
+| Systems thinking | Interactive conceptual full-stack architecture with selectable application layers |
+| Technology toolbox | Filterable technologies by engineering domain and experience level, with expandable results |
+| Engineering mindset | An editorial look at the principles behind building and learning software |
+| Recognition & developer presence | Achievements and a direct link to my GitHub profile |
+| Growth & beyond engineering | Current learning interests, teaching and mentoring |
+| Contact & footer | LinkedIn, GitHub, email copying, portfolio sharing and quick navigation |
+
+## Features
+
+- One continuous scrolling experience with responsive layouts for desktop, tablet and mobile.
+- Adaptive floating navigation with active section indicators, expandable mobile menu and scroll progress.
+- Keyboard-accessible command palette: press Ctrl/Cmd + K to find sections and technical capabilities.
+- Cream-first and forest-dark themes with persistent theme preference.
+- Animated editorial hero, original SVG illustrations, scroll reveals, parallax and interactive hover effects.
+- Expandable experience timeline, interactive architecture illustration and technology filters.
+- Email copy feedback and native sharing where supported, with a copy-link fallback.
+- Keyboard navigation, visible focus states and reduced-motion support.
+- Static Astro output, self-hosted fonts, optimized portrait asset, custom 404 page and configurable SEO, sitemap and social metadata.
+
+No database, GitHub API credentials, contribution calendar, project embeds, analytics or contact-form backend are required.
+
+## Technology stack
+
+| Technology | Purpose |
+| --- | --- |
+| Astro 6 | Static-first page generation and reusable components |
+| TypeScript | Typed content and configuration |
+| Tailwind CSS 4 / CSS | Responsive layouts, design tokens and custom styling |
+| Native JavaScript | Navigation, theme switching and interactive UI |
+| Astro Content Collections | Structured experience and achievement content |
+| Fontsource | Self-hosted Space Grotesk, Inter, Playfair Display and JetBrains Mono |
+| npm / Vercel | Dependency management and static deployment |
+
+The visual identity uses forest green (`#386641`), leaf green (`#6A994E`), lime (`#A7C957`), cream (`#F2E8CF`) and brick red (`#BC4749`).
+
+## Getting started
+
+Prerequisites: Node.js 22.12 or later and npm.
+
+```bash
+git clone https://github.com/Bhuvangoyal466/Bhuvan-Portfolio.git
+cd Bhuvan-Portfolio
+npm ci
 npm run dev
 ```
 
-Open the localhost URL displayed by Astro (normally http://localhost:4321). Use `npm install` rather than `npm ci` on first setup: no lockfile was generated because npm registry DNS was unavailable in the development environment. Dependency ranges target Astro 6, not a claim that these are the latest versions. Commit the resulting package-lock.json after verifying dependencies. Never commit `.env`.
+Open [http://localhost:4321](http://localhost:4321).
 
-```powershell
-npm run check
-npm test
-npm run build
-npm run preview
-npx playwright install chromium
-npm run test:e2e
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the locked dependencies |
+| `npm run dev` | Start the local development server |
+| `npm run check` | Run Astro and TypeScript diagnostics |
+| `npm run build` | Validate release inputs and generate static output in `dist/` |
+| `npm run preview` | Preview the production build locally |
+
+## Project structure
+
+```text
+Bhuvan-Portfolio/
+├── public/
+│   ├── images/             # Portrait, illustrations and social image
+│   ├── scripts/            # Browser interactions and theme initialization
+│   └── favicon.svg
+├── scripts/
+│   └── release-check.mjs   # Production release input validation
+├── src/
+│   ├── components/        # Reusable sections and interface components
+│   ├── content/           # Experience and achievement JSON
+│   ├── data/              # Profile, technology and learning data
+│   ├── layouts/           # Shared layout and SEO metadata
+│   ├── pages/             # Homepage, 404 and robots endpoint
+│   ├── styles/            # Global styles, themes and animations
+│   └── content.config.ts  # Content collection schemas
+├── astro.config.mjs
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── vercel.json
+└── README.md
 ```
 
-The above production checks must run in a network-enabled environment. Node tests were executed here; Astro check/build and production Playwright E2E were blocked by npm install failure. The diagnostic preview and its injected-document Chromium tests are separate from Astro, use fallback fonts, and do not certify dependency compatibility, real navigation or production performance. The separate preview ZIP (diagnostic, not production) can be served from its root with `python -m http.server 8000` and opened at http://localhost:8000/ on your own computer. It is not the Astro deployment output.
+## Maintaining the website
 
-## File layout
+| To update | Edit |
+| --- | --- |
+| Personal introduction, links, email, education and navigation | `src/data/profile.ts` |
+| Engineering capabilities, technologies and learning interests | `src/data/expertise.ts` |
+| Work history | `src/content/experience.json` |
+| Achievements | `src/content/achievements.json` |
+| Sections or layout | `src/pages/index.astro` and `src/components/` |
+| Colors, spacing, typography and animations | `src/styles/global.css` |
+| Interactive behavior | `public/scripts/site.js` and `public/scripts/theme-init.js` |
+| Portrait, graphics and social preview | `public/images/` |
+| Metadata and indexing | `src/layouts/BaseLayout.astro`, `src/pages/robots.txt.ts`, `astro.config.mjs` |
 
-- `src/pages/`: single-page homepage, custom 404 and robots endpoint.
-- `src/layouts/`: shared SEO and layout; `src/components/`: reusable Astro sections and UI.
-- `src/styles/global.css`: cream-first and forest-dark theme tokens, layout, animation and responsive styling. Tailwind 4 Vite plugin is configured; custom CSS implements the bespoke design.
-- `src/data/profile.ts`, `expertise.ts`: typed personal content, capabilities, technologies and current learning.
-- `src/content/*.json`, `src/content.config.ts`: structured experience and achievement collections, validated at Astro build.
-- `public/scripts/`: progressive enhancement, theme initialization, nav, command dialog, architecture, filters, animations and sharing.
-- `scripts/`: Release input gate, offline diagnostic renderer.
-- `tests/`, `evidence/`: reproducible unit/production E2E tests and observed local diagnostic evidence.
+Update content in its source file rather than duplicating it across the UI. Keep assets and configuration required by the build in version control, and commit the lockfile when dependencies change.
 
-## Complete the remaining public inputs
+## Deployment
 
-1. Portrait supplied and integrated as `public/images/portrait.webp` (800×1000, optimized from the owner-supplied image). Current markup uses dimensions and `fetchpriority`, not Astro image processing.
-2. LinkedIn and approved public email are configured in `profile.ts`. Copy email uses the Clipboard API and manual fallback. Check real external links and clipboard behavior in production QA.
-3. Owner confirmed the content and milestones in `CONTENT.md`. Upcoming winter internship and approved team name are included; PPO, employer internal tooling, personal project names and repository-specific links are excluded. Independently verify external links and any desired credential evidence before release.
-4. Add `.env` based on `.env.example`; leave `RELEASE_APPROVED=false` until launch. A real HTTPS `SITE_URL` is required for canonical URLs, sitemap and social metadata. Set `PUBLIC_CONTENT_CONFIRMED=true` only after confirming all content. `npm run build` invokes the release check. This is a release-process safeguard, not access control; do not host an unapproved preview publicly.
+The site is configured for static deployment on Vercel. Import this GitHub repository, select the Astro framework preset and use the existing `vercel.json` configuration. The build command is `npm run build` and the output directory is `dist`.
 
-## GitHub profile
+For a publicly indexable release, configure these environment variables in Vercel (or in a local, untracked `.env` file):
 
-Only the general public profile link remains. No contribution visualization, token, fetch script or snapshot data is required.
+```dotenv
+SITE_URL=https://your-real-domain
+RELEASE_APPROVED=true
+PUBLIC_CONTENT_CONFIRMED=true
+```
 
-## Deployment (not performed)
+Replace the example origin with the actual HTTPS website origin, and enable the approval flags only when ready to publish. Without release approval, the site defaults to noindex and does not generate a production sitemap. The release guard is not an authentication or privacy mechanism.
 
-Once build, type checking, real browser E2E, accessibility and Lighthouse checks pass and the content is approved, create your own GitHub repo, commit the source and lockfile, then import into Vercel. `vercel.json` specifies the Astro build command and `dist` output. Configure environment variables, real domain and production approval only after sign-off. Verify deployed navigation, 404 HTTP status, canonical URLs, robots, sitemap and OG metadata. Never deploy diagnostic HTML as the Astro production site.
+Before publishing, run `npm run check` and `npm run build`, preview the generated site and manually verify navigation, theme switching, interactive components, mobile layouts, accessibility and external links. Existing experience and expertise URLs redirect to homepage anchors through Vercel.
 
-## Maintain the portfolio
+## Connect
 
-Edit the typed data modules and collection JSON when roles, expertise and milestones change. Keep the five-color owner palette and approved typography consistent. All content lives on one scrollable page; Vercel redirects old experience and expertise routes to section anchors. Track each change and actual test result in `CHECKLIST.md` and `CHANGELOG.md`. No excluded contribution calendar, resume, print, analytics, contact form, or named project features.
+- [GitHub](https://github.com/Bhuvangoyal466)
+- [LinkedIn](https://www.linkedin.com/in/know-bhuvan/)
+
+Built and maintained by Bhuvan Goyal.
