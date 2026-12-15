@@ -1,5 +1,7 @@
 ---
 import {mindset} from '../data/expertise';
 import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+const symbols=['user','layers','tools','repeat'];
 ---
-<section class="section shell" data-reveal><Heading eyebrow="Engineering mindset" title="Beyond the" emphasis="technology."/><div class="mindset-grid">{mindset.map((m,i)=><article><span class="index-label">0{i+1}</span><h3>{m.title}</h3><p>{m.description}</p></article>)}</div></section>
+<section class="section shell" data-reveal><Heading eyebrow="Engineering mindset" title="Beyond the" emphasis="technology."/><div class="mindset-grid">{mindset.map((m,i)=><article><div class="mindset-top"><span class="mindset-symbol"><Icon name={symbols[i]} size={27}/></span><span class="index-label">0{i+1}</span></div><h3>{m.title}</h3><p>{m.description}</p></article>)}</div></section>

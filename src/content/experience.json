@@ -24,8 +24,11 @@
     "location": "Remote",
     "summary": "Teaching programming fundamentals and contributing to web development.",
     "details": [
-      "Taught programming and web development through practical examples.",
-      "Focused on clear communication, problem solving and accessible technical explanations."
+      "Mentored students in Python, Scratch, HTML, CSS and JavaScript through hands-on exercises.",
+      "Explained programming fundamentals, debugging and logical problem solving using age-appropriate examples.",
+      "Guided learners as they built small interactive programs and web interfaces.",
+      "Contributed to the CodingBuds website and its ongoing content and interface updates.",
+      "Adapted explanations and practice activities to different learning levels."
     ],
     "publish": true
   },
@@ -38,7 +41,9 @@
     "location": "Independent work",
     "summary": "Web development for client requirements, with a focus on usable interfaces.",
     "details": [
-      "Worked on web development assignments and translated requirements into functional interfaces."
+      "Delivered 10+ web development projects for clients, translating requirements into functional websites and interfaces.",
+      "Built responsive pages and reusable UI elements with attention to usability and maintainability.",
+      "Collaborated with clients to clarify requirements, incorporate feedback and refine deliverables."
     ],
     "publish": true
   }

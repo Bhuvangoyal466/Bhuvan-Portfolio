@@ -1,6 +1,14 @@
 ---
 import {capabilities,technologies} from '../data/expertise';
-const categories=['All',...capabilities.map(c=>c.title)];
+import Icon from './Icon.astro';
+const categories=[{title:'All',icon:'layers'},...capabilities];
 const statuses=['All','Practical exposure','Conceptual knowledge','Currently learning'];
+const brand:Record<string,string>={'React':'react','Next.js':'code','JavaScript':'js','TypeScript':'code','HTML / CSS':'html','Tailwind CSS':'css','Node.js':'node','Python':'python','Git':'git','GitHub':'github','Google Cloud':'google','Authorization':'shield'};
+const shortStatus:Record<string,string>={'Practical exposure':'Hands-on','Conceptual knowledge':'Concept','Currently learning':'Learning'};
 ---
-<div class="toolbox" data-toolbox><div class="toolbox-controls js-only"><div class="filter-row" aria-label="Filter by domain">{categories.map((c,i)=><button type="button" data-category={c} aria-pressed={i===0?'true':'false'}>{c}</button>)}</div><label class="status-label">Experience level <select data-status>{statuses.map(s=><option value={s}>{s}</option>)}</select></label></div><p class="tool-count" data-tool-count aria-live="polite">{technologies.length} entries</p><div class="tool-grid">{technologies.map(t=><article class="tool-card" data-tool data-category-value={t.category} data-status-value={t.status}><p class="eyebrow">{t.status}</p><h3>{t.name}</h3><p>{t.context}</p><span class="tool-domain">{t.category}</span></article>)}</div><button class="button secondary js-only tool-more" type="button" data-tool-more hidden>Show all technologies</button><p data-tool-empty hidden>No technologies match these filters.</p></div>
+<div class="toolbox compact-toolbox" data-toolbox>
+ <div class="toolbox-controls js-only"><div class="filter-row" aria-label="Filter by domain">{categories.map((c,i)=><button type="button" data-category={c.title} aria-pressed={i===0?'true':'false'}><Icon name={c.icon} size={14}/>{c.title}</button>)}</div><label class="status-label">Experience level <select data-status>{statuses.map(s=><option value={s}>{s}</option>)}</select></label></div>
+ <p class="tool-count" data-tool-count aria-live="polite">{technologies.length} entries</p>
+ <div class="tool-grid">{technologies.map(t=><article class="tool-card compact-tool" data-tool data-category-value={t.category} data-status-value={t.status}><span class="tool-symbol"><Icon name={brand[t.name]??capabilities.find(c=>c.title===t.category)?.icon??'code'} size={25}/></span><div class="tool-info"><h3>{t.name}</h3><span class="tool-level" aria-label={t.status}><span aria-hidden="true"></span>{shortStatus[t.status]}</span></div></article>)}</div>
+ <button class="button secondary js-only tool-more" type="button" data-tool-more hidden>Show all technologies</button><p data-tool-empty hidden>No technologies match these filters.</p>
+</div>

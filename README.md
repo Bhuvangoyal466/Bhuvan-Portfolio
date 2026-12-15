@@ -16,11 +16,11 @@ Rather than displaying individual projects or repositories, the portfolio emphas
 | Professional experience | Interactive timeline covering industry, mentoring and freelance experience |
 | Engineering capabilities | Illustrated capability grid spanning frontend, backend, data, AI, problem solving and development workflows |
 | Systems thinking | Interactive conceptual full-stack architecture with selectable application layers |
-| Technology toolbox | Filterable technologies by engineering domain and experience level, with expandable results |
+| Technology toolbox | Compact icon-led technology tiles, filtered by engineering domain and experience level |
 | Engineering mindset | An editorial look at the principles behind building and learning software |
 | Recognition & developer presence | Achievements and a direct link to my GitHub profile |
 | Growth & beyond engineering | Current learning interests, teaching and mentoring |
-| Contact & footer | LinkedIn, GitHub, email copying, portfolio sharing and quick navigation |
+| Contact & footer | LinkedIn, GitHub, email links, portfolio sharing and quick navigation |
 
 ## Features
 
@@ -28,9 +28,10 @@ Rather than displaying individual projects or repositories, the portfolio emphas
 - Adaptive floating navigation with active section indicators, expandable mobile menu and scroll progress.
 - Keyboard-accessible command palette: press Ctrl/Cmd + K to find sections and technical capabilities.
 - Cream-first and forest-dark themes with persistent theme preference.
+- Locally bundled Font Awesome Free SVG icons (CC BY 4.0), including social brand icons.
 - Animated editorial hero, original SVG illustrations, scroll reveals, parallax and interactive hover effects.
 - Expandable experience timeline, interactive architecture illustration and technology filters.
-- Email copy feedback and native sharing where supported, with a copy-link fallback.
+- Direct email and Instagram links, plus native sharing where supported with a copy-link fallback.
 - Keyboard navigation, visible focus states and reduced-motion support.
 - Static Astro output, self-hosted fonts, optimized portrait asset, custom 404 page and configurable SEO, sitemap and social metadata.
 
@@ -133,5 +134,8 @@ Before publishing, run `npm run check` and `npm run build`, preview the generate
 
 - [GitHub](https://github.com/Bhuvangoyal466)
 - [LinkedIn](https://www.linkedin.com/in/know-bhuvan/)
+- [Instagram](https://www.instagram.com/_bhuvan_goyal_28_/)
 
 Built and maintained by Bhuvan Goyal.
+
+Font Awesome Free 6.7.2 icons by Fonticons, Inc. — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). SVG path data from [Font Awesome](https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs), rendered in the site’s current color.

@@ -12,7 +12,7 @@ interface Props {title:string; description:string; path?:string; noindex?:boolea
 const {title,description,path='/',noindex=false}=Astro.props;
 const release=process.env.RELEASE_APPROVED==='true' && !!Astro.site;
 const canonical=Astro.site?new URL(path,Astro.site).href:undefined;
-const sameAs=[profile.github,profile.linkedin].filter(Boolean);
+const sameAs=[profile.github,profile.linkedin,profile.instagram].filter(Boolean);
 const structured=release?{'@context':'https://schema.org','@graph':[{'@type':'Person',name:profile.name,jobTitle:profile.headline,url:Astro.site?.href,sameAs},{'@type':'WebSite',name:profile.name,url:Astro.site?.href}]}:null;
 ---
 <!doctype html>
