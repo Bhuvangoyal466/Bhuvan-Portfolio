@@ -1,0 +1,13 @@
+---
+interface Props {id:string; organization:string}
+const {id,organization}=Astro.props;
+const art:Record<string,string>={servicenow:'enterprise',codingbuds:'mentoring',freelance:'freelance'};
+const graphic=art[id] ?? 'freelance';
+// Set CodingBuds to an approved logo asset under public/images/ when supplied.
+const logo:Record<string,string>={servicenow:'https://upload.wikimedia.org/wikipedia/commons/5/57/ServiceNow_logo.svg'};
+const source=logo[id];
+---
+<div class="employer-visual" aria-hidden="true">
+ <img class="employer-art" src={`/images/journey-${graphic}.svg`} width="320" height="200" alt="" loading="lazy" decoding="async"/>
+ {source&&<div class="employer-logo" data-employer-logo hidden><img src={source} width="130" height="19" alt={organization+' logo'} loading="eager" decoding="async" referrerpolicy="no-referrer" data-logo-image/></div>}
+</div>
