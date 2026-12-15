@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +27,7 @@ jobs:
           python3 -m http.server 4321 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/portfolio-server.log" 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
           node <<'NODE'
           const {chromium}=require(process.env.RUNNER_TEMP+'/portfolio-capture/node_modules/playwright');
           const sharp=require(process.env.RUNNER_TEMP+'/portfolio-capture/node_modules/sharp');
