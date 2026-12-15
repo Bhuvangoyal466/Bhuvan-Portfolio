@@ -120,15 +120,9 @@ Update content in its source file rather than duplicating it across the UI. Keep
 
 The site is configured for static deployment on Vercel. Import this GitHub repository, select the Astro framework preset and use the existing `vercel.json` configuration. The build command is `npm run build` and the output directory is `dist`.
 
-For a publicly indexable release, configure these environment variables in Vercel (or in a local, untracked `.env` file):
+The default canonical origin is `https://know-bhuvan.vercel.app/`. Vercel production builds are indexable by default for this owner-approved public portfolio. Branch previews and local builds remain noindex; they still allow crawling so social preview metadata can be read. Override `SITE_URL` only when migrating to a new real HTTPS domain. Set `RELEASE_APPROVED=false` or `PUBLIC_CONTENT_CONFIRMED=false` to disable production search indexing. For an explicitly approved non-Vercel production build, set both flags to true.
 
-```dotenv
-SITE_URL=https://your-real-domain
-RELEASE_APPROVED=true
-PUBLIC_CONTENT_CONFIRMED=true
-```
-
-Replace the example origin with the actual HTTPS website origin, and enable the approval flags only when ready to publish. Without release approval, the site defaults to noindex and does not generate a production sitemap. The release guard is not an authentication or privacy mechanism.
+Social sharing metadata is server-rendered in `src/layouts/BaseLayout.astro`; title, description, canonical origin and image settings live in `src/data/site.ts`. The versioned `public/images/social-preview-v2.png` is a 1200 × 630 PNG. When replacing it, use a new filename and update the metadata so social platforms fetch the new image. Keep the production site and image publicly accessible (no login or deployment protection on the production domain). Refresh LinkedIn's cached metadata with [Post Inspector](https://www.linkedin.com/post-inspector/).
 
 Before publishing, run `npm run check` and `npm run build`, preview the generated site and manually verify navigation, theme switching, interactive components, mobile layouts, accessibility and external links. Existing experience and expertise URLs redirect to homepage anchors through Vercel.
 
