@@ -2,6 +2,6 @@
 import {getCollection} from 'astro:content';
 import Heading from './Heading.astro';
 import GitHubProfile from './GitHubProfile.astro';
-const awards=(await getCollection('achievements',({data})=>data.publish)).sort((a,b)=>a.data.order-b.data.order);
+const awards=(await getCollection('achievements',({id,data})=>data.publish&&id!=='linkedin')).sort((a,b)=>a.data.order-b.data.order);
 ---
 <section id="recognition" class="section shell" data-reveal><Heading eyebrow="04 / Recognition" title="Milestones that" emphasis="matter."/><div class="recognition-grid"><div class="awards">{awards.map(({data:a},i)=><article class="award"><span class="index-label">0{i+1}</span><div><span class="eyebrow">{a.label}</span><h3>{a.title}</h3><p>{a.description}</p></div></article>)}</div><GitHubProfile/></div></section>
