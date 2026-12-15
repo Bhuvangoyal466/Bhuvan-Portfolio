@@ -39,17 +39,52 @@
     function update(){const matches=cards.filter(c=>(category==='All'||c.dataset.categoryValue===category)&&(status.value==='All'||c.dataset.statusValue===status.value));const shown=expanded?matches:matches.slice(0,9);cards.forEach(c=>c.hidden=!shown.includes(c));count.textContent=`Showing ${shown.length} of ${matches.length} ${matches.length===1?'technology':'technologies'}`;emptyState.hidden=matches.length>0;if(more){more.hidden=matches.length<=9;more.textContent=expanded?'Show fewer technologies':`Show all ${matches.length} technologies`;more.setAttribute('aria-expanded',String(expanded))}buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)))}
     buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;expanded=false;update()}));status?.addEventListener('change',()=>{expanded=false;update()});more?.addEventListener('click',()=>{expanded=!expanded;update();if(!expanded)container.scrollIntoView({block:'start'})});$$('[data-tool-jump]').forEach(a=>a.addEventListener('click',()=>{category=a.dataset.toolJump;status.value='All';expanded=false;update()}));update()
   });
-  document.querySelectorAll('[data-responsibilities]').forEach(details=>{
-    const summary=$('summary',details), list=$('ul',details);
-    let activated=false;
-    summary?.addEventListener('click',()=>{activated=true});
-    details.addEventListener('toggle',()=>{
-      if(!details.open||!activated){activated=false;return}
-      activated=false;
-      if(reduced.matches)return;
-      list?.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'ease-out'});
-      requestAnimationFrame(()=>{const bounds=summary.getBoundingClientRect(),headerBottom=header?.getBoundingClientRect().bottom??0;if(bounds.top<headerBottom+12||bounds.bottom+Math.min(list?.scrollHeight??0,200)>innerHeight)summary.scrollIntoView({behavior:'smooth',block:'start'})});
+  // Animate the panel's layout height, not just its text. Keep native details
+  // semantics, keyboard activation and the no-JS fallback.
+  $$('[data-responsibilities]').forEach(details=>{
+    const summary=$('summary',details), panel=$('[data-responsibility-panel]',details);
+    if(!summary||!panel||typeof panel.animate!=='function')return;
+    let animation=null, desired=details.open;
+    function settle(){
+      if(animation){animation.onfinish=null;animation.cancel();animation=null}
+      details.open=desired;
+      panel.style.removeProperty('height');
+      delete details.dataset.expanded;
+      schedule();
+    }
+    details.addEventListener('toggle',()=>{if(!animation)desired=details.open});
+    summary.addEventListener('click',event=>{
+      if(event.defaultPrevented)return;
+      event.preventDefault();
+      const wasOpen=animation?desired:details.open;
+      const start=details.open?panel.getBoundingClientRect().height:0;
+      desired=!wasOpen;
+      if(animation){animation.onfinish=null;animation.cancel();animation=null}
+      if(reduced.matches){settle();return}
+      const startScroll=window.scrollY;
+      details.open=true;
+      panel.style.removeProperty('height');
+      const end=desired?panel.getBoundingClientRect().height:0;
+      details.dataset.expanded=String(desired);
+      panel.style.height=start+'px';
+      if(Math.abs(start-end)<1){settle();return}
+      const next=panel.animate([{height:start+'px'},{height:end+'px'}],{
+        duration:360,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'
+      });
+      animation=next;
+      next.onfinish=()=>{
+        if(animation!==next)return;
+        const opening=desired;
+        settle();
+        // Scroll only after the layout settles, and never fight manual scrolling.
+        if(!opening||reduced.matches||Math.abs(window.scrollY-startScroll)>24)return;
+        const bounds=summary.getBoundingClientRect(), headerBottom=header?.getBoundingClientRect().bottom??0;
+        const needed=Math.max(0,Math.min(panel.getBoundingClientRect().bottom-innerHeight+16,bounds.top-headerBottom-20));
+        if(bounds.top<headerBottom+8)summary.scrollIntoView({behavior:'smooth',block:'start'});
+        else if(needed>1)window.scrollBy({top:needed,behavior:'smooth'});
+      };
     });
+    reduced.addEventListener('change',()=>{if(reduced.matches&&animation)settle()});
   });
   const status=$('[data-action-status]'),fallback=$('[data-copy-fallback]'),copyValue=$('[data-copy-value]');
   function notify(text){if(status)status.textContent=text}
