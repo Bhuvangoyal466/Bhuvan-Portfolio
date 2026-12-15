@@ -19,6 +19,7 @@ Rather than displaying individual projects or repositories, the portfolio emphas
 | Technology toolbox | Compact icon-led technology tiles, filtered by engineering domain and experience level |
 | Engineering mindset | An editorial look at the principles behind building and learning software |
 | Recognition & developer presence | Achievements and a direct link to my GitHub profile |
+| LinkedIn presence | Profile overview, professional network milestone and content themes |
 | Growth & beyond engineering | Current learning interests, teaching and mentoring |
 | Contact & footer | LinkedIn, GitHub, email links, portfolio sharing and quick navigation |
 
@@ -105,7 +106,8 @@ Bhuvan-Portfolio/
 | Personal introduction, links, email, education and navigation | `src/data/profile.ts` |
 | Engineering capabilities, technologies and learning interests | `src/data/expertise.ts` |
 | Work history | `src/content/experience.json` |
-| Achievements | `src/content/achievements.json` |
+| Achievements and LinkedIn milestone | `src/content/achievements.json` |
+| LinkedIn overview, topics and milestone date | `src/data/profile.ts` |
 | Sections or layout | `src/pages/index.astro` and `src/components/` |
 | Colors, spacing, typography and animations | `src/styles/global.css` |
 | Interactive behavior | `public/scripts/site.js` and `public/scripts/theme-init.js` |
@@ -145,3 +147,5 @@ Font Awesome Free 6.7.2 icons by Fonticons, Inc. — [CC BY 4.0](https://creativ
 Original palette-matched SVG illustrations in `public/images/` support the experience timeline, Solan–Hyderabad story, developer presence and contact section. These are conceptual artworks, not screenshots of real projects. The ServiceNow wordmark is referenced from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ServiceNow_logo.svg), with a local illustration fallback if the external image fails. ServiceNow marks belong to ServiceNow; no endorsement is implied. Confirm logo usage permissions before public release. The CodingBuds entry uses an original coding mentorship illustration (`journey-mentoring.svg`), not a company logo. The freelance entry uses an original generic responsive web development illustration (`journey-freelance.svg`).
 
 Experience responsibilities use native expandable details with a measured-height animation for opening and closing, a chevron-only rotation, and reduced-motion support.
+
+The LinkedIn section uses the existing approved, self-reported combined follower/connection milestone, with a dated label. It does not scrape LinkedIn, embed a live feed, or require credentials. Update the milestone and date together when a newer figure is confirmed.

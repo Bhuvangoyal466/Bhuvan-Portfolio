@@ -5,6 +5,7 @@ import Heading from '../components/Heading.astro';
 import Timeline from '../components/Timeline.astro';
 import CapabilityGrid from '../components/CapabilityGrid.astro';
 import Recognition from '../components/Recognition.astro';
+import LinkedInPresence from '../components/LinkedInPresence.astro';
 import Contact from '../components/Contact.astro';
 import Icon from '../components/Icon.astro';
 import Architecture from '../components/Architecture.astro';
@@ -24,6 +25,7 @@ import {learning} from '../data/expertise';
  <section id="toolbox" class="section shell" data-reveal><Heading eyebrow="03.2 / Technology toolbox" title="Tools behind" emphasis="the thinking." description="Explore my stack by domain and experience level."/><Toolbox/></section>
  <Mindset/>
  <div class="color-band recognition-band"><Recognition/></div>
+ <LinkedInPresence/>
  <section class="section shell growth" id="learning" data-reveal><Heading eyebrow="05 / Growth" title="Always learning," emphasis="always evolving."/><div class="growth-grid"><div><p class="eyebrow">Currently exploring</p>{learning.map((l,i)=><article class="learning-item"><span class="index-label"><Icon name={["tools","layers","cloud","server","repeat"][i]} size={22}/></span><div><h3>{l.title}</h3><p>{l.description}</p></div></article>)}</div><div class="beyond" id="mentoring"><div class="beyond-art" aria-hidden="true"><img src="/images/learning.svg" alt="" width="640" height="330" loading="lazy"/></div><p class="eyebrow">Beyond engineering</p><h3>Teaching is another way to learn.</h3><p>{profile.beyond}</p></div></div></section>
  <div class="color-band forest-band contact-band"><Contact/></div>
 </BaseLayout>

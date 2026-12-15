@@ -15,10 +15,10 @@
   toggle?.addEventListener('click',()=>{if(menu?.classList.contains('is-open'))closeMenu();else{menu?.classList.add('is-open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close navigation')}});
   $$('a',menu||document).forEach(a=>a.addEventListener('click',()=>closeMenu()));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.classList.contains('is-open'))closeMenu(true)});
-  matchMedia('(min-width:1101px)').addEventListener('change',()=>closeMenu());
+  matchMedia('(min-width:1281px)').addEventListener('change',()=>closeMenu());
   const art=$('[data-hero-art]'), motion=$('[data-parallax]');let scheduled=false,artVisible=true;
   function scrollUpdate(){scheduled=false;const y=window.scrollY,range=document.documentElement.scrollHeight-window.innerHeight;header?.classList.toggle('is-scrolled',y>96);if(progress)progress.style.transform=`scaleX(${range>0?Math.min(1,y/range):0})`;if(motion){motion.style.setProperty('--py',!reduced.matches&&fine.matches&&artVisible?`${Math.min(12,Math.max(0,y*.035))}px`:'0px')}
-    if($('[data-hero]')){let active='top';for(const id of ['about','experience','expertise','recognition','contact']){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)active=id;}
+    if($('[data-hero]')){let active='top';for(const id of ['about','experience','expertise','recognition','linkedin','contact']){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)active=id;}
       $$('[data-nav]').forEach(a=>{const href=a.getAttribute('href');const match=href===`/#${active}`||href===`#${active}`;if(match)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});}}
   function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(scrollUpdate)}}
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});schedule();

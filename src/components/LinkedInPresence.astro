@@ -1,0 +1,32 @@
+---
+import {getCollection} from 'astro:content';
+import {profile} from '../data/profile';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+const [milestone]=await getCollection('achievements',({id,data})=>id==='linkedin'&&data.publish);
+const metric=milestone?.data.title.match(/^([\d,]+\+)\s+(.+)$/);
+const presence=profile.linkedinPresence;
+---
+<section id="linkedin" class="section shell linkedin-presence" data-reveal>
+ <Heading eyebrow="04.1 / Professional community" title="Building connections," emphasis="sharing growth."/>
+ <div class="linkedin-grid">
+  <article class="linkedin-card" aria-label="LinkedIn profile overview">
+   <img class="linkedin-cover" src="/images/linkedin-community.svg" width="640" height="220" alt="" loading="lazy" decoding="async"/>
+   <div class="linkedin-identity">
+    {profile.portrait&&<img class="linkedin-avatar" src={profile.portrait} alt="" width="88" height="88" loading="lazy" decoding="async"/>}
+    <div class="linkedin-brand"><Icon name="linkedin" size={34}/><span class="sr-only">LinkedIn</span></div>
+   </div>
+   <h3>{profile.name}</h3><p class="linkedin-headline">{profile.headline}</p>
+   <p class="linkedin-handle">linkedin.com/in/{presence.handle}</p>
+   {milestone&&<div class="linkedin-metric">
+    {metric?<><strong>{metric[1]}</strong><span>{metric[2]}</span></>:<span>{milestone.data.title}</span>}
+    <small>Self-reported milestone · {presence.milestoneDate} · Not a live follower count</small>
+   </div>}
+   <a class="button primary" href={profile.linkedin}><Icon name="linkedin" size={19}/> View LinkedIn profile <Icon name="arrow" size={16}/></a>
+  </article>
+  <div class="linkedin-story">
+   <p class="lead">{presence.intro}</p>
+   {presence.topics.map(topic=><article class="linkedin-topic"><span class="linkedin-topic-icon"><Icon name={topic.icon} size={21}/></span><div><h3>{topic.title}</h3><p>{topic.description}</p></div></article>)}
+  </div>
+ </div>
+</section>
