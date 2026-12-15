@@ -12,10 +12,11 @@ import Architecture from '../components/Architecture.astro';
 import Toolbox from '../components/Toolbox.astro';
 import Mindset from '../components/Mindset.astro';
 import {profile} from '../data/profile';
+import {homeTitle,homeDescription} from '../data/site';
 import Education from '../components/Education.astro';
 import {learning} from '../data/expertise';
 ---
-<BaseLayout title="Bhuvan Goyal | Software Engineering & AI" description="Explore Bhuvan Goyal’s professional journey, full-stack engineering capabilities, AI interests and continuous learning.">
+<BaseLayout title={homeTitle} description={homeDescription}>
  <Hero/>
  <div class="shell highlights" data-reveal><div><Icon name="server" size={24}/><p class="eyebrow">Industry experience</p><strong>ServiceNow</strong><span>Software engineering internship</span></div><div><Icon name="spark" size={24}/><p class="eyebrow">Recognition</p><strong>Reliance Scholar</strong><span>Undergraduate Scholar ’24</span></div><div><Icon name="code" size={24}/><p class="eyebrow">Problem solving</p><strong>1,000+</strong><span>LeetCode problems solved</span></div></div>
  <section id="about" class="section shell split-section" data-reveal><div><Heading eyebrow="01 / About" title="Beyond the" emphasis="code."/><div class="about-visual"><img src="/images/solan-hyderabad.svg" alt="Stylized illustration of Solan’s hills and Hyderabad’s city skyline" width="640" height="360" loading="lazy"/><span>SOLAN ROOTS / HYDERABAD JOURNEY</span></div></div><div class="editorial-copy"><p class="lead">{profile.about}</p><p>Industry experience and teaching have given me opportunities to approach technology from both the builder’s and learner’s perspectives.</p><Education/></div></section>
