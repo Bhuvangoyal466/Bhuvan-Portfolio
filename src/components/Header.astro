@@ -3,24 +3,25 @@ import {profile,navigation} from '../data/profile';
 import {capabilities} from '../data/expertise';
 import Icon from './Icon.astro';
 const {path='/'}=Astro.props;
+const destinations=[...navigation,{label:'Technology toolbox',href:'/#toolbox',icon:'tools'},...capabilities.map(c=>({label:c.title,href:`/#${c.id}`,icon:c.icon})),{label:'GitHub profile',href:profile.github,icon:'github'},{label:'LinkedIn profile',href:profile.linkedin,icon:'linkedin'},{label:'Instagram profile',href:profile.instagram,icon:'instagram'}];
 ---
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main"><Icon name="down" size={14}/> Skip to content</a>
 <header class="site-header" data-header>
  <div class="header-inner">
   <a class="wordmark" href="/#top" aria-label={`${profile.name} home`}>Bhuvan <em>Goyal<span>.</span></em></a>
-  <nav class="desktop-nav" aria-label="Main navigation">{navigation.map(n=><a href={n.href} data-nav={n.href} aria-current={path==='/'&&n.href==='/#top'?'location':undefined}>{n.label}</a>)}</nav>
+  <nav class="desktop-nav" aria-label="Main navigation">{navigation.map(n=><a href={n.href} data-nav={n.href} aria-current={path==='/'&&n.href==='/#top'?'location':undefined}><Icon name={n.icon} size={15}/><span>{n.label}</span></a>)}</nav>
   <div class="header-actions">
    <button class="icon-button js-only" type="button" data-command-open aria-label="Search and navigate" title="Search (Ctrl or Cmd + K)"><Icon name="search" size={19}/></button>
    <button class="icon-button js-only theme-button" type="button" data-theme-toggle aria-label="Switch to dark theme"><span class="sun"><Icon name="sun" size={20}/></span><span class="moon"><Icon name="moon" size={20}/></span></button>
    <button class="icon-button menu-toggle js-only" type="button" data-menu-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><Icon name="menu" size={22}/></button>
   </div>
  </div>
- <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">{navigation.map(n=><a href={n.href}>{n.label}<Icon name="arrow" size={16}/></a>)}</nav>
+ <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">{navigation.map(n=><a href={n.href} data-nav={n.href}><span class="link-label"><Icon name={n.icon} size={17}/>{n.label}</span><Icon name="arrow" size={13}/></a>)}</nav>
  <div class="scroll-track" aria-hidden="true"><div data-progress></div></div>
 </header>
 <dialog class="command-dialog" data-command aria-labelledby="command-title">
  <div class="command-head"><p id="command-title" class="eyebrow">Quick navigation</p><button class="icon-button" type="button" data-command-close aria-label="Close search"><Icon name="close" size={20}/></button></div>
  <label class="sr-only" for="command-input">Search destinations</label><div class="command-input"><Icon name="search" size={20}/><input id="command-input" type="search" placeholder="Where would you like to go?" autocomplete="off" data-command-input/></div>
- <div class="command-results" data-command-results>{[...navigation,{label:'Technology toolbox',href:'/#toolbox'},...capabilities.map(c=>({label:c.title,href:`/#${c.id}`})),{label:'GitHub profile',href:profile.github},...(profile.linkedin?[{label:'LinkedIn profile',href:profile.linkedin}]:[])].map(n=><a href={n.href} data-command-item>{n.label}<Icon name="arrow" size={16}/></a>)}</div>
+ <div class="command-results" data-command-results>{destinations.map(n=><a href={n.href} data-command-item><span class="link-label"><Icon name={n.icon} size={17}/>{n.label}</span><Icon name="arrow" size={13}/></a>)}</div>
  <p data-command-empty hidden>No matching destinations.</p><p class="command-hint">↑ ↓ navigate · Enter open · Esc close</p>
 </dialog>

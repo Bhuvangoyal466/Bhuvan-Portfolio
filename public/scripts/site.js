@@ -9,7 +9,7 @@
   toggle?.addEventListener('click',()=>{if(menu?.classList.contains('is-open'))closeMenu();else{menu?.classList.add('is-open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close navigation')}});
   $$('a',menu||document).forEach(a=>a.addEventListener('click',()=>closeMenu()));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.classList.contains('is-open'))closeMenu(true)});
-  matchMedia('(min-width:801px)').addEventListener('change',()=>closeMenu());
+  matchMedia('(min-width:1101px)').addEventListener('change',()=>closeMenu());
   const art=$('[data-hero-art]'), motion=$('[data-parallax]');let scheduled=false,artVisible=true;
   function scrollUpdate(){scheduled=false;const y=window.scrollY,range=document.documentElement.scrollHeight-window.innerHeight;header?.classList.toggle('is-scrolled',y>96);if(progress)progress.style.transform=`scaleX(${range>0?Math.min(1,y/range):0})`;if(motion){motion.style.setProperty('--py',!reduced.matches&&fine.matches&&artVisible?`${Math.min(12,Math.max(0,y*.035))}px`:'0px')}
     if($('[data-hero]')){let active='top';for(const id of ['about','experience','expertise','recognition','contact']){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)active=id;}
@@ -33,9 +33,20 @@
     function update(){const matches=cards.filter(c=>(category==='All'||c.dataset.categoryValue===category)&&(status.value==='All'||c.dataset.statusValue===status.value));const shown=expanded?matches:matches.slice(0,9);cards.forEach(c=>c.hidden=!shown.includes(c));count.textContent=`Showing ${shown.length} of ${matches.length} ${matches.length===1?'technology':'technologies'}`;emptyState.hidden=matches.length>0;if(more){more.hidden=matches.length<=9;more.textContent=expanded?'Show fewer technologies':`Show all ${matches.length} technologies`;more.setAttribute('aria-expanded',String(expanded))}buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)))}
     buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;expanded=false;update()}));status?.addEventListener('change',()=>{expanded=false;update()});more?.addEventListener('click',()=>{expanded=!expanded;update();if(!expanded)container.scrollIntoView({block:'start'})});$$('[data-tool-jump]').forEach(a=>a.addEventListener('click',()=>{category=a.dataset.toolJump;status.value='All';expanded=false;update()}));update()
   });
+  $('[data-responsibilities]').forEach(details=>{
+    const summary=$('summary',details), list=$('ul',details);
+    let activated=false;
+    summary?.addEventListener('click',()=>{activated=true});
+    details.addEventListener('toggle',()=>{
+      if(!details.open||!activated){activated=false;return}
+      activated=false;
+      if(reduced.matches)return;
+      list?.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'ease-out'});
+      requestAnimationFrame(()=>{const bounds=summary.getBoundingClientRect(),headerBottom=header?.getBoundingClientRect().bottom??0;if(bounds.top<headerBottom+12||bounds.bottom+Math.min(list?.scrollHeight??0,200)>innerHeight)summary.scrollIntoView({behavior:'smooth',block:'start'})});
+    });
+  });
   const status=$('[data-action-status]'),fallback=$('[data-copy-fallback]'),copyValue=$('[data-copy-value]');
   function notify(text){if(status)status.textContent=text}
   async function copy(text,label){if(fallback)fallback.hidden=true;try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(text);notify(`${label} copied.`)}catch{if(fallback&&copyValue){fallback.hidden=false;copyValue.value=text;copyValue.focus();copyValue.select()}notify(`Copy ${label.toLowerCase()} manually using the selected text.`)}}
-  $$('[data-copy-email]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copyEmail,'Email')));
   $$('[data-share]').forEach(b=>b.addEventListener('click',async()=>{const url=$('link[rel=canonical]')?.href||`${location.origin}/`;if(navigator.share){try{await navigator.share({title:'Bhuvan Goyal | Portfolio',url});notify('Share completed.');return}catch(e){if(e.name==='AbortError')return}}await copy(url,'Portfolio link')}));
 })();
